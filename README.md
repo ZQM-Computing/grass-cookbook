@@ -1,4 +1,4 @@
-# GRASS Cookbook — scriptable geoscientific and terrain-analysis patterns
+# GRASS Cookbook — script geoscientific and terrain-analysis workflows
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -11,9 +11,11 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+## Purpose and scope
+
 A **GRASS cookbook** for geoscientific analysis, terrain, and watershed modeling. Patterns are drawn from the ZQM fleet's GRASS 8.5.0 installs (bundled with the QGIS stack). It is intended for GIS analysts who need GRASS's analytical depth behind a scriptable interface. Validate each pattern against your own data, software versions, and operating environment before adopting it.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public — five documented pattern drafts. CI checks example inventory, required README/runner files, Python compilation, and shell syntax; GRASS 8.5.0 runtime behavior and analytical outputs remain unverified.
 
