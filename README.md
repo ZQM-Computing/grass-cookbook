@@ -1,4 +1,4 @@
-# GRASS Cookbook
+# GRASS Cookbook — scriptable geoscientific and terrain-analysis patterns
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -32,6 +32,12 @@ GIS analysts who need GRASS's analytical depth behind a scriptable interface.
 - GRASS 8.5.0
 - A location/mapset for your study area, or the sample data in the first pattern
 - Bash
+
+## Quickstart
+
+<badge color="warning">No runtime-validated quickstart</badge>
+
+The five examples are documented patterns, but the repository states that GRASS 8.5.0 runtime behavior and analytical outputs remain unverified. CI compiles Python, checks inventory/contracts and shell syntax, and parses XML fixtures; it does not run GRASS modules or compare analytical results against reference data. Begin with [pattern 01](examples/01-location-setup/README.md) and confirm the exact GRASS 8.5.0 executable, `--tmp-location` support, and shell environment before running it in an isolated workspace. Do not interpret the expected output as a recorded runtime result. No production dataset or cleanup workflow is validated.
 
 ## Patterns
 
@@ -70,3 +76,38 @@ A contributing guide lands with the first pattern pass. Report security issues t
 - [gdal-cookbook](https://github.com/ZQM-Computing/gdal-cookbook) — GDAL/OGR conversion, reprojection, and raster/vector utilities
 - [whitebox-cookbook](https://github.com/ZQM-Computing/whitebox-cookbook) — Terrain and hydrology analysis from the command line
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — Spatial indexing, joins & KNN, SRID management, vector tiles
+
+## Validation
+
+The configured workflows compile example Python, run inventory/contract tests, check shell syntax, and parse XML fixtures. They do not launch GRASS, validate module availability, compare raster/vector outputs with reference results, or establish watershed/model accuracy. Pattern 01 explicitly leaves the exact Windows binary path and `--tmp-location` behavior to confirm at validation. A successful static workflow is not evidence that the geospatial analysis ran correctly.
+
+## Coordinate reference systems and spatial semantics
+
+Pattern 01 explicitly creates a temporary location with `EPSG:3857` and a synthetic 5×5 raster whose cell size and extent are expressed in that location's map units. EPSG:3857 units are projected metres with scale distortion; they are not suitable as a universal analysis CRS. The other patterns do not establish a single repository-wide CRS. Choose a projection appropriate to the study area and analysis, record horizontal/vertical units and datum, and verify the GRASS location/mapset CRS before importing data or interpreting area, distance, slope, or watershed outputs.
+
+## Data provenance and licensing
+
+Pattern 01 uses a generated synthetic ASCII raster; it is not an authoritative elevation model or hydrologic dataset. Other patterns are documented examples and do not establish validated results on real study data. For real inputs, record source agency/provider, acquisition date, license, resolution, vertical datum, CRS, processing lineage, and known completeness/accuracy limits. Repository code is MIT-licensed; GRASS GIS, QGIS, external datasets, and providers retain their own terms.
+
+## Performance and operational limits
+
+No analytical performance or accuracy benchmark is established. The synthetic 5×5 raster is only a small execution fixture. The repository does not prove runtime scaling, memory behavior, large-region processing, hydrologic calibration, terrain accuracy, or suitability for regulatory/engineering decisions. Validate outputs against independent reference data and domain-specific methods before operational use.
+
+## Security
+
+Run examples against isolated workspaces and data paths; do not point unreviewed scripts at production datasets or shared mapsets. Treat input paths, imported datasets, and generated GIS commands as untrusted. Avoid embedding credentials in scripts, and review location-sensitive or personally identifiable data before sharing outputs. The current static workflows do not establish runtime sandboxing, access control, or data privacy.
+
+## Relationships
+
+- **Raster/vector processing:** [GDAL cookbook](https://github.com/ZQM-Computing/gdal-cookbook) documents adjacent conversion and reprojection patterns; no automated data flow is provided.
+- **Terrain/hydrology alternatives:** [Whitebox cookbook](https://github.com/ZQM-Computing/whitebox-cookbook) documents related command-line terrain and hydrology methods; it is a conceptual comparison, not a dependency.
+- **Database workflows:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers spatial database patterns; this repository does not require PostGIS for the documented first pattern.
+- **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is an index, not a runtime dependency.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. The documented target is GRASS 8.5.0 bundled with the QGIS stack; Python 3.11 is used by the static/contract workflow. Recheck the executable path and command-line behavior on the target OS before running examples. Keep design-stage and runtime-validated patterns distinct, and record independent analytical validation before changing their status.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
