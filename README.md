@@ -15,7 +15,7 @@ A **GRASS cookbook** for geoscientific analysis, terrain, and watershed modeling
 
 ## Repository role and status
 
-**Status:** Active, public — first pattern pass written (design-only, gate 1 target; runtime validation pending).
+**Status:** Active, public — five documented pattern drafts. CI checks example inventory, required README/runner files, Python compilation, and shell syntax; GRASS 8.5.0 runtime behavior and analytical outputs remain unverified.
 
 **What this repository is:** GRASS patterns — see the table below.
 
